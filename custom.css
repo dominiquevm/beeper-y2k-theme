@@ -950,9 +950,16 @@ input[type="search"]:focus,
     --msn-avatar-detail-offset: 300px;
   }
 
+  /* Do not touch `position` here. Beeper 4.3.386 lays the conversation out as a
+   * two-row grid (messages, composer) and takes the header out of flow with
+   * position: absolute; top: 0. Forcing position: relative turned the header
+   * back into a grid item, which auto-placed into an implicit third row and
+   * parked the sender header underneath the composer. Leaving position alone
+   * works on every v4 build, since each one positions this header itself.
+   * The transform is still cleared: Beeper sets translate(0, 0) here, and a
+   * transformed ancestor would capture the fixed-position MSN avatar rail. */
   .right-pane-header.right-pane-header-thread,
   .mx_RoomHeader {
-    position: relative !important;
     overflow: visible !important;
     z-index: 20 !important;
     transform: none !important;
